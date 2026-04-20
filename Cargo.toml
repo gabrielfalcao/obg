@@ -5,6 +5,7 @@ edition = "2021"
 license = "GPL-3.0-or-later"
 authors = ["†нøμ9нτςя¡мə <Th0ughtCr1me@protonmail.ch>"]
 description = "encrypt or decrypt something with nothing or vice-versa"
+rust-version = "1.75.0"
 documentation = "https://docs.rs/obg"
 readme = "README.md"
 homepage = "https://github.com/whynothingmatters/obg"

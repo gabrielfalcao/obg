@@ -1,0 +1,41 @@
+[toolchain]
+channel = "nightly-2023-10-31"
+
+components = [
+    "rust-src",
+    "rustc-dev",
+    "rustfmt",
+    "llvm-tools-preview",
+    "rustfmt",
+    "rust-docs",
+
+    "clippy",
+    "llvm-bitcode-linker",
+    "rust-std-wasm32-unknown-emscripten",
+    "rust-std-wasm32-unknown-unknown",
+    "rust-analysis",
+    "rust-analyzer",
+    "rustc-codegen-cranelift",
+    "rust-docs-json",
+]
+
+targets = [
+"aarch64-apple-darwin",
+"x86_64-apple-darwin",
+"aarch64-pc-windows-msvc",
+"aarch64-unknown-linux-gnu",
+"aarch64-unknown-linux-musl",
+"armv7-linux-androideabi",
+"armv7-unknown-linux-gnueabi",
+"armv7-unknown-linux-gnueabihf",
+"armv7-unknown-linux-musleabi",
+"armv7-unknown-linux-musleabihf",
+"armv7-unknown-linux-ohos",
+"armv7a-none-eabi",
+"armv7r-none-eabi",
+"armv7r-none-eabihf",
+"x86_64-pc-windows-msvc",
+"x86_64-unknown-linux-gnu",
+"x86_64-unknown-linux-musl",
+
+]
