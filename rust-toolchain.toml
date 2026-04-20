@@ -1,5 +1,6 @@
 [toolchain]
-channel = "nightly-2023-10-31"
+channel = "nightly-2024-10-17"
+
 
 components = [
     "rust-src",
@@ -11,8 +12,8 @@ components = [
 
     "clippy",
     "llvm-bitcode-linker",
-    "rust-std-wasm32-unknown-emscripten",
-    "rust-std-wasm32-unknown-unknown",
+    # "rust-std-wasm32-unknown-emscripten",
+    # "rust-std-wasm32-unknown-unknown",
     "rust-analysis",
     "rust-analyzer",
     "rustc-codegen-cranelift",
