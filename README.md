@@ -2,6 +2,8 @@
 
 encrypt or decrypt something with nothing or vice-versa
 
+![logo.png](./logo.png)
+
 ---
 
 ## Installation:
