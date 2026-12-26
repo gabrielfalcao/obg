@@ -1,7 +1,7 @@
 [package]
 name = "obg"
 version = "0.5.0"
-edition = "2021"
+edition = "2024"
 license = "GPL-3.0-or-later"
 authors = ["Gabriel Falcão G. DeMoura <gabrielteratos@gmail.com>"]
 description = "encrypt or decrypt something with nothing or vice-versa"
@@ -11,24 +11,24 @@ homepage = "https://github.com/gabrielfalcao/obg"
 exclude = ["tests", "docs"]
 
 [dependencies]
-aes = { version = "0.8.3", features = ["hazmat", "zeroize"] }
-cipher = { version = "0.4.4", features = ["alloc", "block-padding", "rand_core", "std", "zeroize", "blobby", "dev"] }
-clap = { version = "4.3.12", features = ["derive", "env", "string", "unicode", "wrap_help"] }
-clap_builder = { version = "4.3.19", features = ["env", "unicode", "string", "wrap_help"] }
-crc = "3.0.1"
+aes = { version = "0.9.4", features = ["hazmat", "zeroize"] }
+cipher = { version = "0.5.3", features = ["alloc", "block-padding", "rand_core", "zeroize", "blobby", "dev"] }
+clap = { version = "4.6.10", features = ["derive", "env", "string", "unicode", "wrap_help"] }
+clap_builder = { version = "4.6.10", features = ["env", "unicode", "string", "wrap_help"] }
+crc = "3.4.0"
 hex = { version = "0.4.3", features = ["serde"] }
-hmac = { version = "0.12.1", features = ["std"] }
-pbkdf2 = { version = "0.12.2", features = ["rayon", "sha1", "std", "sha2", "password-hash"] }
-rand = { version = "0.8.5", features = ["std"] }
-rpassword = "7.2.0"
+hmac = { version = "0.13.0", features = [] }
+pbkdf2 = { version = "0.13.0", features = ["password-hash", "sha2"] }
+rand = { version = "0.10.5", features = ["std"] }
+rpassword = "8.0.0"
 # rand_core = { version = "0.6.4", features = ["alloc", "getrandom", "std", "serde"] } # re-exported by aes->cipher->crypto-common->generic-array
-serde = { version = "1.0.171", features = ["derive", "rc", "alloc"] }
-serde_json = { version = "1.0.103", features = ["alloc", "preserve_order", "indexmap", "float_roundtrip", "arbitrary_precision"] }
-serde_repr = "0.1.16"
-serde_yaml = "0.9.23"
-sha3 = "0.10.8"
-shellexpand = { version = "3.1.0", features = ["full"] }
-url = { version = "2.4.0", features = ["serde", "expose_internals"] }
+serde = { version = "1.0.230", features = ["derive", "rc", "alloc"] }
+serde_json = { version = "1.0.157", features = ["alloc", "preserve_order", "indexmap", "float_roundtrip", "arbitrary_precision"] }
+serde_repr = "0.1.21"
+serde_yaml = "0.9.34+deprecated"
+sha3 = "0.12.0"
+shellexpand = { version = "3.1.2", features = ["full"] }
+url = { version = "2.5.9", features = ["serde", "expose_internals"] }
 
 [[bin]]
 name = "obg"
@@ -40,5 +40,5 @@ name = "obg"
 path = "src/lib.rs"
 
 [dev-dependencies]
-k9 = "0.11.6"
+k9 = "0.12.0"
 speculate = "0.1.2"

@@ -1,10 +1,14 @@
-use crate::errors::Error;
-use crate::serial::YamlFile;
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
 // use crate::aescbc::config::Pbkdf2Config;
 use crate::aescbc::kd::DerivationScheme;
-use crate::ioutils::{absolute_path, resolved_path};
-use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use crate::{
+    errors::Error,
+    ioutils::{absolute_path, resolved_path},
+    serial::YamlFile,
+};
 
 #[derive(PartialEq, Clone, Serialize, Deserialize, Debug)]
 pub struct PasswordConfig {
@@ -119,7 +123,7 @@ impl Config {
                 tree.insert(resolved_path(path), config);
                 self.tree = Some(tree);
             }
-            Some(ref mut tree) => {
+            Some(tree) => {
                 tree.insert(resolved_path(path), config);
                 self.tree = Some(tree.clone());
             }
@@ -132,7 +136,7 @@ impl Config {
                 tree.remove(path);
                 self.tree = Some(tree);
             }
-            Some(ref mut tree) => {
+            Some(tree) => {
                 tree.remove(path);
                 self.tree = Some(tree.clone());
             }
@@ -141,19 +145,15 @@ impl Config {
 }
 impl YamlFile for Config {
     fn default() -> Result<Config, Error> {
-        Ok(Config {
-            default: GeoConfig::default()?,
-            tree: Some(BTreeMap::new()),
-        })
+        Ok(Config { default: GeoConfig::default()?, tree: Some(BTreeMap::new()) })
     }
 }
 
 #[cfg(test)]
 mod config_tests {
-    use crate::config::Config;
-    use crate::errors::Error;
-    use crate::serial::YamlFile;
     use k9::assert_equal;
+
+    use crate::{config::Config, errors::Error, serial::YamlFile};
 
     #[test]
     pub fn test_default_config_to_yaml() -> Result<(), Error> {

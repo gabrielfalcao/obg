@@ -16,7 +16,6 @@ pub mod config;
 pub mod gb;
 pub mod kd;
 pub mod pad;
-pub mod rng;
 pub mod tp;
 pub mod xor;
 
