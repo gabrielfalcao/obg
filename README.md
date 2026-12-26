@@ -2,8 +2,6 @@
 
 encrypt or decrypt something with nothing or vice-versa
 
-[![CI](https://github.com/th0ughtcr1me/obg/actions/workflows/main.yml/badge.svg)](https://github.com/th0ughtcr1me/obg/actions/workflows/main.yml)
-
 ---
 
 ## Installation:
