@@ -73,11 +73,11 @@ impl fmt::Display for Pbkdf2BlockLength {
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub enum Pbkdf2HashingAlgo {
     #[serde(rename = "pbkdf2_sha3_256")]
-    Sha3_256,
+    Sha256,
     #[serde(rename = "pbkdf2_sha3_384")]
-    Sha3_384,
+    Sha384,
     #[serde(rename = "pbkdf2_sha3_512")]
-    Sha3_512,
+    Sha512,
 }
 
 impl fmt::Display for Pbkdf2HashingAlgo {
@@ -86,9 +86,9 @@ impl fmt::Display for Pbkdf2HashingAlgo {
             f,
             "pbkdf2_{}",
             match self {
-                Pbkdf2HashingAlgo::Sha3_256 => "sha3_256",
-                Pbkdf2HashingAlgo::Sha3_384 => "sha3_384",
-                Pbkdf2HashingAlgo::Sha3_512 => "sha3_512",
+                Pbkdf2HashingAlgo::Sha256 => "sha3_256",
+                Pbkdf2HashingAlgo::Sha384 => "sha3_384",
+                Pbkdf2HashingAlgo::Sha512 => "sha3_512",
             }
         )
     }
@@ -96,7 +96,7 @@ impl fmt::Display for Pbkdf2HashingAlgo {
 
 impl YamlFile for Pbkdf2HashingAlgo {
     fn default() -> Result<Pbkdf2HashingAlgo, Error> {
-        Ok(Pbkdf2HashingAlgo::Sha3_384)
+        Ok(Pbkdf2HashingAlgo::Sha384)
     }
 }
 

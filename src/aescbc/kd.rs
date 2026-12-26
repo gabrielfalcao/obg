@@ -118,13 +118,13 @@ pub enum DerivationScheme {
 impl DerivationScheme {
     pub fn derive(&self, data: &[u8], st: &[u8], it: u32) -> Vec<u8> {
         match self {
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_256) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha256) => {
                 pbkdf2_sha256(data, st, it, 32)
             }
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_384) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha384) => {
                 pbkdf2_sha384(data, st, it, 32)
             }
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512) => {
                 pbkdf2_sha512(data, st, it, 32)
             }
             DerivationScheme::Crc(CrcAlgo::GcRc128) => gcrc128(data).to_vec(),
@@ -135,22 +135,22 @@ impl DerivationScheme {
 impl ValueEnum for DerivationScheme {
     fn value_variants<'a>() -> &'a [Self] {
         &[
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_256),
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_384),
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512),
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha256),
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha384),
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512),
             DerivationScheme::Crc(CrcAlgo::GcRc128),
             DerivationScheme::Crc(CrcAlgo::GcRc256),
         ]
     }
     fn to_possible_value(&self) -> Option<PossibleValue> {
         match &self {
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_256) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha256) => {
                 Some(PossibleValue::new("ds_pbkdf2_sha3_256"))
             }
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_384) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha384) => {
                 Some(PossibleValue::new("ds_pbkdf2_sha3_384"))
             }
-            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512) => {
+            DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512) => {
                 Some(PossibleValue::new("ds_pbkdf2_sha3_512"))
             }
             DerivationScheme::Crc(CrcAlgo::GcRc128) => Some(PossibleValue::new("ds_crc_gcrc128")),
@@ -162,9 +162,9 @@ impl ValueEnum for DerivationScheme {
         let input = input.trim();
 
         match input {
-            "pbkdf2_sha3_256" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_256)),
-            "pbkdf2_sha3_384" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_384)),
-            "pbkdf2_sha3_512" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512)),
+            "pbkdf2_sha3_256" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha256)),
+            "pbkdf2_sha3_384" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha384)),
+            "pbkdf2_sha3_512" => Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512)),
             "crc_gcrc128" => Ok(DerivationScheme::Crc(CrcAlgo::GcRc128)),
             "crc_gcrc256" => Ok(DerivationScheme::Crc(CrcAlgo::GcRc256)),
             otherwise => Err(otherwise.to_string()),
@@ -183,19 +183,19 @@ mod derivation_scheme_serialization_tests {
 
     #[test]
     pub fn test_pbkdf2_sha3_256() -> Result<(), Error> {
-        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_256);
+        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha256);
         assert_equal!(serde_yaml::to_string(&ds)?, format!("pbkdf2_sha3_256\n"));
         Ok(())
     }
     #[test]
     pub fn test_pbkdf2_sha3_384() -> Result<(), Error> {
-        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_384);
+        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha384);
         assert_equal!(serde_yaml::to_string(&ds)?, format!("pbkdf2_sha3_384\n"));
         Ok(())
     }
     #[test]
     pub fn test_pbkdf2_sha3_512() -> Result<(), Error> {
-        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512);
+        let ds = DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512);
         assert_equal!(serde_yaml::to_string(&ds)?, format!("pbkdf2_sha3_512\n"));
         Ok(())
     }
@@ -219,7 +219,7 @@ mod derivation_scheme_serialization_tests {
 // }
 impl YamlFile for DerivationScheme {
     fn default() -> Result<DerivationScheme, Error> {
-        Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha3_512))
+        Ok(DerivationScheme::Pbkdf2(Pbkdf2HashingAlgo::Sha512))
     }
 }
 

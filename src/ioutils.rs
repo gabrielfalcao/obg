@@ -1,4 +1,4 @@
-pub use std::{
+use std::{
     env::current_dir,
     fs::{File, OpenOptions},
     io::{BufReader, Read, Write},
@@ -7,7 +7,7 @@ pub use std::{
 
 use shellexpand;
 
-pub use crate::errors::Error;
+use crate::errors::Error;
 
 pub struct ReadFile {
     pub bytes: Vec<u8>,
