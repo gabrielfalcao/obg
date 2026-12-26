@@ -22,7 +22,6 @@ use aes::{
     },
 };
 use hex;
-use pbkdf2::{pbkdf2_hmac, pbkdf2_hmac_array, sha2::Sha256};
 use rand::prelude::*;
 use serde_yaml;
 

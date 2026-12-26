@@ -20,13 +20,11 @@ hex = { version = "0.4.3", features = ["serde"] }
 hmac = { version = "0.13.0", features = [] }
 pbkdf2 = { version = "0.13.0", features = ["password-hash", "sha2"] }
 rand = { version = "0.10.5", features = ["std"] }
-rpassword = "8.0.0"
+
 # rand_core = { version = "0.6.4", features = ["alloc", "getrandom", "std", "serde"] } # re-exported by aes->cipher->crypto-common->generic-array
 serde = { version = "1.0.230", features = ["derive", "rc", "alloc"] }
-serde_json = { version = "1.0.157", features = ["alloc", "preserve_order", "indexmap", "float_roundtrip", "arbitrary_precision"] }
-serde_repr = "0.1.21"
 serde_yaml = "0.9.34+deprecated"
-sha3 = "0.12.0"
+
 shellexpand = { version = "3.1.2", features = ["full"] }
 url = { version = "2.5.9", features = ["serde", "expose_internals"] }
 

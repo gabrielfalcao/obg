@@ -1,3 +1,4 @@
+#![allow(deprecated)]
 pub mod aescbc;
 pub mod clap;
 pub mod config;
