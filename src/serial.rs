@@ -1,15 +1,13 @@
-use crate::errors::Error;
-use crate::errors::YamlFileError;
-// use crate::errors::YamlFileError;
-use crate::ioutils::{absolute_path, open_write};
-
-use serde::de::DeserializeOwned;
-use serde::Serialize;
-
 use std::{
     fs::{self},
     io::Write,
 };
+
+use serde::{Serialize, de::DeserializeOwned};
+
+use crate::errors::{Error, YamlFileError};
+// use crate::errors::YamlFileError;
+use crate::ioutils::{absolute_path, open_write};
 
 pub trait YamlFile {
     fn from_yaml<'a>(data: String) -> Result<Self, Error>
@@ -25,7 +23,7 @@ pub trait YamlFile {
                     "failed to deserialize yaml config: {}",
                     error
                 ))
-                .into())
+                .into());
             }
         };
         Ok(cfg)
@@ -36,11 +34,10 @@ pub trait YamlFile {
     {
         match serde_yaml::to_string(&self) {
             Ok(val) => Ok(val),
-            Err(e) => Err(YamlFileError::with_message(format!(
-                "failed to encode key to yaml: {}",
-                e
-            ))
-            .into()),
+            Err(e) => {
+                Err(YamlFileError::with_message(format!("failed to encode key to yaml: {}", e))
+                    .into())
+            }
         }
     }
 
@@ -62,7 +59,7 @@ pub trait YamlFile {
                     "faled to read file {}\n\t{}",
                     filename, error
                 ))
-                .into())
+                .into());
             }
         }
     }
@@ -84,7 +81,7 @@ pub trait YamlFile {
                     "failed to create file {}\n\t{}",
                     filename, error
                 ))
-                .into())
+                .into());
             }
         };
         file.write(yaml.as_ref()).unwrap();

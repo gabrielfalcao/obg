@@ -1,9 +1,13 @@
-pub use crate::errors::Error;
+pub use std::{
+    env::current_dir,
+    fs::{File, OpenOptions},
+    io::{BufReader, Read, Write},
+    path::Path,
+};
+
 use shellexpand;
-pub use std::env::current_dir;
-pub use std::fs::{File, OpenOptions};
-pub use std::io::{BufReader, Read, Write};
-pub use std::path::Path;
+
+pub use crate::errors::Error;
 
 pub struct ReadFile {
     pub bytes: Vec<u8>,
@@ -16,7 +20,6 @@ pub fn absolute_path(src: &str) -> String {
         Err(_) => shellexpand::tilde(src),
     })
 }
-
 
 pub fn resolved_path(src: &str) -> String {
     absolute_path(src).replace(&homedir(), "~")
@@ -54,8 +57,5 @@ pub fn read_bytes(filename: &str) -> Result<Vec<u8>, Error> {
 
 pub fn open_write(target: &str) -> Result<std::fs::File, Error> {
     let target = absolute_path(target);
-    Ok(OpenOptions::new()
-        .create(true)
-        .write(true)
-        .open(target.as_str())?)
+    Ok(OpenOptions::new().create(true).write(true).open(target.as_str())?)
 }

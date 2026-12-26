@@ -1,8 +1,8 @@
-use crc::{Crc, CRC_64_GO_ISO, CRC_64_WE};
-use crc::{CRC_32_JAMCRC, CRC_32_XFER, CRC_64_MS};
+use std::fmt;
+
+use crc::{CRC_32_JAMCRC, CRC_32_XFER, CRC_64_GO_ISO, CRC_64_MS, CRC_64_WE, Crc};
 use hex;
 use serde::{self, Deserialize, Serialize};
-use std::fmt;
 
 pub const GO_64: Crc<u64> = Crc::<u64>::new(&CRC_64_GO_ISO);
 pub const WE_64: Crc<u64> = Crc::<u64>::new(&CRC_64_WE);
@@ -39,32 +39,16 @@ pub fn gcrc128(data: &[u8]) -> [u8; 16] {
 
 #[cfg(test)]
 mod gcrc128_tests {
-    use crate::hashis::gcrc128;
     use k9::assert_equal;
+
+    use crate::hashis::gcrc128;
 
     #[test]
     pub fn test_gcrc128() {
         let input = b"seemingly random bytes";
         assert_equal!(
             gcrc128(input).to_vec(),
-            [
-                185,
-                59,
-                126,
-                244,
-                2,
-                252,
-                171,
-                21,
-                102,
-                82,
-                177,
-                220,
-                251,
-                137,
-                169,
-                191,
-            ].to_vec()
+            [185, 59, 126, 244, 2, 252, 171, 21, 102, 82, 177, 220, 251, 137, 169, 191,].to_vec()
         );
     }
 }
@@ -135,8 +119,9 @@ impl fmt::Display for CrcAlgo {
 
 #[cfg(test)]
 mod gcrc256_tests {
-    use crate::hashis::gcrc256;
     use k9::assert_equal;
+
+    use crate::hashis::gcrc256;
 
     #[test]
     pub fn test_gcrc256() {
@@ -145,40 +130,10 @@ mod gcrc256_tests {
         assert_equal!(
             result.to_vec(),
             [
-                191,
-                169,
-                137,
-                251,
-                220,
-                177,
-                82,
-                102,
-                21,
-                171,
-                252,
-                2,
-                244,
-                126,
-                59,
-                185,
-                179,
-                0,
-                173,
-                151,
-                198,
-                10,
-                130,
-                193,
-                46,
-                161,
-                160,
-                24,
-                27,
-                76,
-                161,
-                3,
+                191, 169, 137, 251, 220, 177, 82, 102, 21, 171, 252, 2, 244, 126, 59, 185, 179, 0,
+                173, 151, 198, 10, 130, 193, 46, 161, 160, 24, 27, 76, 161, 3,
             ]
-                .to_vec()
+            .to_vec()
         );
     }
 }

@@ -16,8 +16,8 @@ use aes::{
         Array,
         BlockCipherDecrypt,
         BlockCipherEncrypt,
-        BlockModeDecrypt,
-        BlockModeEncrypt,
+        // BlockModeDecrypt,
+        // BlockModeEncrypt,
         KeyInit,
     },
 };
@@ -238,14 +238,14 @@ mod aes256cbc_tests {
         cipher::{
             BlockCipherDecrypt,
             BlockCipherEncrypt,
-            BlockModeDecrypt,
-            BlockModeEncrypt,
+            // BlockModeDecrypt,
+            // BlockModeEncrypt,
             KeyInit,
         },
     };
     use cipher::Array;
     use k9::assert_equal;
-    use pbkdf2::{pbkdf2_hmac, pbkdf2_hmac_array, sha2::Sha256};
+    // use pbkdf2::{pbkdf2_hmac, pbkdf2_hmac_array, sha2::Sha256};
     use serde::{Deserialize, Serialize};
 
     use crate::{

@@ -1,15 +1,13 @@
+use std::io::Write;
+
 use clap_builder::Parser;
 use hex;
-use obg::aescbc::Aes256CbcCodec;
-use obg::aescbc::EncryptionEngine;
-use obg::clap::{Cli, Command, Decrypt, Encrypt};
-use obg::clap::{KeyDeriver, KeyLoader};
-use obg::errors::Error;
-use obg::ioutils::absolute_path;
-use obg::ioutils::open_write;
-use obg::ioutils::read_bytes;
-use obg::ioutils::file_exists;
-use std::io::Write;
+use obg::{
+    aescbc::{Aes256CbcCodec, EncryptionEngine},
+    clap::{Cli, Command, Decrypt, Encrypt, KeyDeriver, KeyLoader},
+    errors::Error,
+    ioutils::{absolute_path, file_exists, open_write, read_bytes},
+};
 // use url::{Url, Host, Position};
 
 fn main() -> Result<(), Error> {

@@ -1,10 +1,13 @@
-use crate::aescbc::tp::{B128, B256};
-use crate::errors::Error;
-use crate::serial::YamlFile;
-// use crate::aescbc::tp::{b128_to_u64, b256_to_u128};
-
-use serde::{Deserialize, Serialize};
 use std::fmt;
+
+// use crate::aescbc::tp::{b128_to_u64, b256_to_u128};
+use serde::{Deserialize, Serialize};
+
+use crate::{
+    aescbc::tp::{B128, B256},
+    errors::Error,
+    serial::YamlFile,
+};
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub enum AesCbcPaddingMethod {
@@ -43,10 +46,7 @@ impl AesCbcPaddingConfig {
 
 impl YamlFile for AesCbcPaddingConfig {
     fn default() -> Result<AesCbcPaddingConfig, Error> {
-        Ok(AesCbcPaddingConfig::new(
-            0xff,
-            AesCbcPaddingMethod::default()?,
-        ))
+        Ok(AesCbcPaddingConfig::new(0xff, AesCbcPaddingMethod::default()?))
     }
 }
 
@@ -201,16 +201,19 @@ impl Aes256CbcConfig {
 
 #[cfg(test)]
 mod aescbcconfig_tests {
-    use crate::aescbc::config::Aes256CbcConfig;
-    use crate::errors::Error;
     use k9::assert_equal;
+
+    use crate::{aescbc::config::Aes256CbcConfig, errors::Error};
 
     #[test]
     pub fn test_basic_serialization_deserialization() -> Result<(), Error> {
         let config = Aes256CbcConfig::new(37, [0x47; 32], [0x54; 16]);
 
         let serialized = serde_yaml::to_string(&config).unwrap();
-        assert_equal!(serialized, "key: '4747474747474747474747474747474747474747474747474747474747474747'\niv: '54545454545454545454545454545454'\npadding:\n  method: padding_ansix923\n  padbyte: 37\n");
+        assert_equal!(
+            serialized,
+            "key: '4747474747474747474747474747474747474747474747474747474747474747'\niv: '54545454545454545454545454545454'\npadding:\n  method: padding_ansix923\n  padbyte: 37\n"
+        );
 
         let deserialized: Aes256CbcConfig = serde_yaml::from_str(&serialized).unwrap();
         assert_equal!(deserialized, config);

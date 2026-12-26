@@ -1,5 +1,6 @@
-use hex::FromHexError;
 use std::string::FromUtf8Error;
+
+use hex::FromHexError;
 
 #[derive(Debug)]
 pub enum Error {

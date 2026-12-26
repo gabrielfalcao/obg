@@ -1,11 +1,14 @@
 // use clap_builder::derive::*;
-use crate::aescbc::Aes256Key;
-use crate::aescbc::DerivationScheme;
-use crate::hashis::CrcAlgo;
-use crate::errors::Error;
+use std::io::{self, Read};
+
 // use atty::Stream;
 use clap::*;
-use std::io::{self, Read};
+
+use crate::{
+    aescbc::{Aes256Key, DerivationScheme},
+    errors::Error,
+    hashis::CrcAlgo,
+};
 // use std::path::Path;
 
 #[derive(Parser, Debug)]
@@ -40,12 +43,7 @@ pub struct KeygenArgs {
     #[arg(short, long, env = "OBG_KEY_FILE")]
     pub output_file: String,
 
-    #[arg(
-        short,
-        long,
-        requires_if("false", "interactive"),
-        env = "OBG_PBDKF2_PASSWORD"
-    )]
+    #[arg(short, long, requires_if("false", "interactive"), env = "OBG_PBDKF2_PASSWORD")]
     pub password: Vec<String>,
 
     #[arg(
@@ -57,12 +55,7 @@ pub struct KeygenArgs {
     )]
     pub password_hwm: u64,
 
-    #[arg(
-        short,
-        long,
-        requires_if("false", "interactive"),
-        env = "OBG_PBDKF2_SALT"
-    )]
+    #[arg(short, long, requires_if("false", "interactive"), env = "OBG_PBDKF2_SALT")]
     pub salt: Vec<String>,
 
     #[arg(
@@ -144,11 +137,7 @@ pub struct KeyOptions {
     // pub salt: String,
     // #[arg(short, long, default_value_t = 1337)]
     // pub cycles: u32,
-    #[arg(
-        short = 'r',
-        long = "rand-iv",
-        help = "performs random shuffling in the generated IV"
-    )]
+    #[arg(short = 'r', long = "rand-iv", help = "performs random shuffling in the generated IV")]
     pub shuffle_iv: bool,
     #[arg(short, long, help = "whether to ask password interactively")]
     pub interactive: bool,
